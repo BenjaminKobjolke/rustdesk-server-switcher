@@ -54,6 +54,27 @@ Without administrator rights, `current`, `use` and the menu ask for them with a 
 - `current` and `use` run elevated in a hidden window. Their output appears in your terminal, and the exit code is passed on: 0 means success.
 - The menu opens in a new elevated console window.
 
+## Where RustDesk stores the settings
+
+RustDesk keeps these values in `RustDesk2.toml`, in the `[options]` section:
+
+```toml
+[options]
+custom-rendezvous-server = 'rustdesk.example.com'   # ID server
+relay-server = ''
+api-server = ''
+key = 'PUBLIC-KEY-OF-THIS-SERVER='
+```
+
+There can be two copies of this file:
+
+- User copy: `%APPDATA%\RustDesk\config\RustDesk2.toml`
+- Service copy: `C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\config\RustDesk2.toml`
+
+When RustDesk runs as a Windows service, the service copy is the one that counts. Only an administrator can read
+or change it, which is why `current` and `use` need administrator rights. The tool does not edit these files;
+it goes through `RustDesk.exe --option`.
+
 ## Configuration
 
 Environment variables (all optional):
