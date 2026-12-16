@@ -54,6 +54,13 @@ Without administrator rights, `current`, `use` and the menu ask for them with a 
 - `current` and `use` run elevated in a hidden window. Their output appears in your terminal, and the exit code is passed on: 0 means success.
 - The menu opens in a new elevated console window.
 
+### Restarting RustDesk
+
+You do not need to restart RustDesk after a switch, and the tool does not restart it. `RustDesk.exe --option` passes
+each value to the running RustDesk service, which saves it and connects to the new server on its own. An open
+RustDesk window can show the old server or "not ready" for a few seconds. Reopen the window if it does not update.
+If a switch does not take effect, restart the service as administrator: `net stop rustdesk`, then `net start rustdesk`.
+
 ## Where RustDesk stores the settings
 
 RustDesk keeps these values in `RustDesk2.toml`, in the `[options]` section:
