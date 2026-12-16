@@ -1,0 +1,18 @@
+{
+  "profiles": [
+    {
+      "name": "home",
+      "id_server": "rustdesk.example.com",
+      "relay_server": "",
+      "api_server": "",
+      "key": "PUBLIC-KEY-OF-THIS-SERVER="
+    },
+    {
+      "name": "office",
+      "id_server": "rd.office.example.com",
+      "relay_server": "relay.office.example.com",
+      "api_server": "https://rd.office.example.com",
+      "key": "PUBLIC-KEY-OF-THE-OFFICE-SERVER="
+    }
+  ]
+}
